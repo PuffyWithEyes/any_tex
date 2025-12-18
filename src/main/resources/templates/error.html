@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ошибка - TeX</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-form">
+        <!-- А все идет по плану! -->
+        <h1>Что-то пошло не по плану</h1>
+        <p>Извиняемся, но на сервере произошли какие-то ошибки.</p>
+        <div style="text-align: center; margin-top: 30px">
+          <a
+            th:href="@{/dashboard}"
+            class="btn-primary"
+            style="margin-right: 10px"
+            >Вернуться на Стену</a
+          >
+          <a th:href="@{/}" class="btn-secondary">Бери шинель, да иди домой</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

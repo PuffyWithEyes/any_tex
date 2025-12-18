@@ -1,0 +1,82 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Стена - AnyTeX</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <h1>AnyTeX</h1>
+        <div class="nav-links">
+          <span th:text="'Добро пожаловать, ' + ${username}"
+            >Добро пожаловать, Пользователь</span
+          >
+          <a th:href="@{/dashboard/editor}" class="btn-primary"
+            >Новый документ</a
+          >
+          <form th:action="@{/logout}" method="post" style="display: inline">
+            <button type="submit" class="btn-secondary">Выход</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h2>Мои документы</h2>
+
+      <!-- Ошибка -->
+      <div th:if="${error}" class="error-message">
+        <p th:text="${error}"></p>
+      </div>
+
+      <!-- Пусто -->
+      <div th:if="${documents == null or documents.empty}" class="empty-state">
+        <p>
+          Еще нет ни одного документа.
+          <a th:href="@{/dashboard/editor}">Создайте Ваш первый!</a>
+        </p>
+      </div>
+
+      <!-- Разметка -->
+      <div
+        th:if="${documents != null and !documents.empty}"
+        class="documents-grid"
+      >
+        <div class="document-card" th:each="doc : ${documents}">
+          <h3 th:text="${doc.title ?: 'Untitled Document'}">
+            Название документа
+          </h3>
+          <p class="document-meta">
+            Обновлен:
+            <span
+              th:if="${doc.updatedAt != null}"
+              th:text="${#temporals.format(doc.updatedAt, 'dd/MM/yyyy HH:mm')}"
+            >
+            </span>
+            <span th:if="${doc.updatedAt == null}">Неизвестно</span>
+          </p>
+          <div class="document-actions">
+            <a th:href="@{/dashboard/editor(id=${doc.id})}" class="btn-primary"
+              >Редактировать</a
+            >
+            <form
+              th:action="@{/dashboard/delete/} + ${doc.id}"
+              method="post"
+              style="display: inline"
+            >
+              <button
+                type="submit"
+                class="btn-danger"
+                onclick="return confirm('Вы уверены??')"
+              >
+                Удалить
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

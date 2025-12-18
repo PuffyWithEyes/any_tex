@@ -1,0 +1,22 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AnyTeX</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-form">
+        <h1>Добро пожаловать в AnyTeX</h1>
+        <p>Онлайн TeX (LaTeX) компилятор и просмоторщик.</p>
+        <div style="text-align: center; margin-top: 30px">
+          <a th:href="@{/login}" class="btn-primary" style="margin-right: 10px"
+            >Войти</a
+          >
+          <a th:href="@{/register}" class="btn-secondary">Зарегестрироваться</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

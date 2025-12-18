@@ -1,0 +1,122 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Редактор - AnyTeX</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <!-- Подключаем CodeMirror для подсветки синтаксиса -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/monokai.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/stex/stex.min.js"></script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <h1>TeX Компилятор</h1>
+        <div class="nav-links">
+          <span th:text="'Добро пожаловать, ' + ${username}"
+            >Добро пожаловать, Пользователь</span
+          >
+          <a th:href="@{/dashboard}" class="btn-secondary"
+            >Вернуться на Стену</a
+          >
+          <form th:action="@{/logout}" method="post" style="display: inline">
+            <button type="submit" class="btn-secondary">
+              Выйти из аккаунта
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <!-- Error Message -->
+      <div th:if="${error}" class="error-message">
+        <p th:text="${error}"></p>
+      </div>
+
+      <div class="editor-header">
+        <input
+          type="text"
+          th:value="${document.title}"
+          name="title"
+          id="documentTitle"
+          placeholder="Document Title"
+          class="document-title-input"
+        />
+        <div class="editor-actions">
+          <button onclick="saveDocument()" class="btn-primary">
+            Сохранить документ
+          </button>
+          <button onclick="compileAndPreview()" class="btn-primary">
+            Просмотреть документ
+          </button>
+        </div>
+      </div>
+
+      <div class="split-editor-container">
+        <div class="editor-panel">
+          <div class="panel-header">
+            <h3>TeX редактор</h3>
+            <div class="editor-controls">
+              <button onclick="formatCode()" class="btn-small">
+                Форматтер
+              </button>
+              <button onclick="insertTemplate()" class="btn-small">
+                Вставить стандартный текст
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="texCode"
+            th:text="${document.content}"
+            placeholder="Введите Ваш TeX код здесь..."
+            style="display: none"
+          ></textarea>
+          <div id="codeEditor"></div>
+        </div>
+
+        <div class="preview-panel">
+          <div class="panel-header">
+            <h3>PDF</h3>
+            <div class="preview-controls">
+              <button
+                onclick="downloadPdf()"
+                class="btn-small"
+                id="downloadBtn"
+                style="display: none"
+              >
+                Скчать PDF онлайн бесплатно без смс и регистрации без вирусов
+              </button>
+              <span class="hint" id="previewHint"
+                >Нажмите "Просмотреть документ" для просмотра результата</span
+              >
+            </div>
+          </div>
+          <div id="pdfPreview">
+            <div class="preview-placeholder">
+              <div class="placeholder-icon">📄</div>
+              <p>Нажмите "Просмотреть документ" для просмотра результата</p>
+              <small>PDF будет доступен после компиляции</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form id="saveForm" th:action="@{/dashboard/save}" method="post">
+      <input type="hidden" name="title" id="hiddenTitle" />
+      <input type="hidden" name="content" id="hiddenContent" />
+      <input type="hidden" name="id" th:value="${document.id}" />
+    </form>
+
+    <script th:src="@{/js/editor.js}"></script>
+  </body>
+</html>
